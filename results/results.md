@@ -7,21 +7,25 @@
 | librispeech | assemblyai | universal-3-5-pro | 20 | 0 | 1.81 | 8.34 | 6.68 | 0.21 |
 | librispeech | chirp_3 | google/chirp-3 | 20 | 0 | 2.04 | 5.13 | 4.58 | 0.961 |
 | librispeech | mai_transcribe_2 | microsoft/mai-transcribe-2 | 20 | 0 | 0.91 | 1.37 | 1.24 | 0.1 |
+| librispeech | yoob | yoob-asr-pro-v1 | 20 | 0 | 0.68 | 0.3 | 0.27 | 0.3 |
 | voxpopuli | velma | english-fast | 20 | 0 | 4.77 | 5.41 | 4.58 | 0.025 |
 | voxpopuli | deepgram | nova-3 | 20 | 0 | 8.3 | 5.85 | 3.91 | 0.258 |
 | voxpopuli | assemblyai | universal-3-5-pro | 20 | 0 | 8.3 | 9.53 | 7.02 | 0.21 |
 | voxpopuli | chirp_3 | google/chirp-3 | 20 | 0 | 9.13 | 5.47 | 5.04 | 0.961 |
 | voxpopuli | mai_transcribe_2 | microsoft/mai-transcribe-2 | 20 | 0 | 7.88 | 1.22 | 1.2 | 0.1 |
+| voxpopuli | yoob | yoob-asr-pro-v1 | 20 | 0 | 6.85 | 0.46 | 0.45 | 0.3 |
 | commonvoice | velma | english-fast | 20 | 0 | 9.2 | 4.69 | 3.93 | 0.025 |
 | commonvoice | deepgram | nova-3 | 20 | 0 | 12.27 | 4.5 | 4.52 | 0.258 |
 | commonvoice | assemblyai | universal-3-5-pro | 20 | 0 | 8.59 | 7.6 | 7.59 | 0.21 |
 | commonvoice | chirp_3 | google/chirp-3 | 20 | 0 | 11.04 | 4.28 | 4.37 | 0.961 |
 | commonvoice | mai_transcribe_2 | microsoft/mai-transcribe-2 | 20 | 0 | 8.59 | 1.11 | 1.1 | 0.1 |
+| commonvoice | yoob | yoob-asr-pro-v1 | 20 | 0 | 7.36 | 0.36 | 0.33 | 0.3 |
 | overall | velma | english-fast | 60 | 0 | 3.87 | 4.83 | 4.0 | 0.025 |
 | overall | deepgram | nova-3 | 60 | 0 | 6.63 | 4.71 | 3.72 | 0.258 |
 | overall | assemblyai | universal-3-5-pro | 60 | 0 | 5.71 | 8.49 | 7.04 | 0.21 |
 | overall | chirp_3 | google/chirp-3 | 60 | 0 | 6.54 | 4.96 | 4.48 | 0.961 |
 | overall | mai_transcribe_2 | microsoft/mai-transcribe-2 | 60 | 0 | 5.16 | 1.23 | 1.13 | 0.1 |
+| overall | yoob | yoob-asr-pro-v1 | 60 | 0 | 4.42 | 0.37 | 0.33 | 0.3 |
 
 **Local engines (this machine)**
 

@@ -1,0 +1,297 @@
+{
+  "summary": {
+    "engine": "yoob",
+    "model": "yoob-asr-pro-v1",
+    "dataset": "librispeech",
+    "files": 20,
+    "files_excluded": 0,
+    "audio_hours": 0.0457,
+    "wer_percent": 0.68,
+    "mean_latency_s": 0.3,
+    "median_latency_s": 0.27,
+    "price_per_hour_usd": 0.3,
+    "tested_on": "2026-12-01"
+  },
+  "files": [
+    {
+      "id": "6930-75918-0000",
+      "reference": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+      "duration_s": 3.505,
+      "excluded": false,
+      "hypothesis": "Concord returned to its place amidst the tents.",
+      "latencies_s": [
+        0.517,
+        0.226,
+        0.162
+      ],
+      "mean_latency_s": 0.302,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0001",
+      "reference": "THE ENGLISH FORWARDED TO THE FRENCH BASKETS OF FLOWERS OF WHICH THEY HAD MADE A PLENTIFUL PROVISION TO GREET THE ARRIVAL OF THE YOUNG PRINCESS THE FRENCH IN RETURN INVITED THE ENGLISH TO A SUPPER WHICH WAS TO BE GIVEN THE NEXT DAY",
+      "duration_s": 14.225,
+      "excluded": false,
+      "hypothesis": "The English forwarded to the French baskets of flowers of which they had made a plentiful provision to greet the arrival of the young princess. The French, in return, invited the English to a supper which was to be given the next day.",
+      "latencies_s": [
+        0.357,
+        0.305,
+        0.271
+      ],
+      "mean_latency_s": 0.311,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0002",
+      "reference": "CONGRATULATIONS WERE POURED IN UPON THE PRINCESS EVERYWHERE DURING HER JOURNEY",
+      "duration_s": 5.025,
+      "excluded": false,
+      "hypothesis": "Congratulations were poured in upon the princess everywhere during her journey.",
+      "latencies_s": [
+        0.204,
+        0.259,
+        0.221
+      ],
+      "mean_latency_s": 0.228,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0003",
+      "reference": "FROM THE RESPECT PAID HER ON ALL SIDES SHE SEEMED LIKE A QUEEN AND FROM THE ADORATION WITH WHICH SHE WAS TREATED BY TWO OR THREE SHE APPEARED AN OBJECT OF WORSHIP THE QUEEN MOTHER GAVE THE FRENCH THE MOST AFFECTIONATE RECEPTION FRANCE WAS HER NATIVE COUNTRY AND SHE HAD SUFFERED TOO MUCH UNHAPPINESS IN ENGLAND FOR ENGLAND TO HAVE MADE HER FORGET FRANCE",
+      "duration_s": 23.315,
+      "excluded": false,
+      "hypothesis": "From the respect paid her on all sides, she seemed like a queen, and from the adoration with which she was treated by two or three, she appeared an object of worship. The queen mother gave the French the most affectionate reception. France was her native country, and she had suffered too much unhappiness in England for England to have made her forget France.",
+      "latencies_s": [
+        0.363,
+        0.453,
+        0.387
+      ],
+      "mean_latency_s": 0.401,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0004",
+      "reference": "SHE TAUGHT HER DAUGHTER THEN BY HER OWN AFFECTION FOR IT THAT LOVE FOR A COUNTRY WHERE THEY HAD BOTH BEEN HOSPITABLY RECEIVED AND WHERE A BRILLIANT FUTURE OPENED BEFORE THEM",
+      "duration_s": 11.065,
+      "excluded": false,
+      "hypothesis": "She taught her daughter then by her own affection for it that love for a country where they had both been hospitably received and where a brilliant future opened for them.",
+      "latencies_s": [
+        0.341,
+        0.311,
+        0.244
+      ],
+      "mean_latency_s": 0.299,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0005",
+      "reference": "THE COUNT HAD THROWN HIMSELF BACK ON HIS SEAT LEANING HIS SHOULDERS AGAINST THE PARTITION OF THE TENT AND REMAINED THUS HIS FACE BURIED IN HIS HANDS WITH HEAVING CHEST AND RESTLESS LIMBS",
+      "duration_s": 13.16,
+      "excluded": false,
+      "hypothesis": "The count had thrown himself back on his seat, leaning his shoulders against the partition of the tent, and remained thus, his face buried in his hands, with heaving chest and restless limbs.",
+      "latencies_s": [
+        0.277,
+        0.254,
+        0.276
+      ],
+      "mean_latency_s": 0.269,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0006",
+      "reference": "THIS HAS INDEED BEEN A HARASSING DAY CONTINUED THE YOUNG MAN HIS EYES FIXED UPON HIS FRIEND",
+      "duration_s": 5.85,
+      "excluded": false,
+      "hypothesis": "This has indeed been a harassing day, continued the young man, his eyes fixed upon his friend.",
+      "latencies_s": [
+        0.208,
+        0.198,
+        0.286
+      ],
+      "mean_latency_s": 0.231,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0007",
+      "reference": "YOU WILL BE FRANK WITH ME I ALWAYS AM",
+      "duration_s": 3.315,
+      "excluded": false,
+      "hypothesis": "You will be frank with me, I always am.",
+      "latencies_s": [
+        0.176,
+        0.255,
+        0.168
+      ],
+      "mean_latency_s": 0.2,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0008",
+      "reference": "CAN YOU IMAGINE WHY BUCKINGHAM HAS BEEN SO VIOLENT I SUSPECT",
+      "duration_s": 4.785,
+      "excluded": false,
+      "hypothesis": "Can you imagine why Buckingham has been so violent? I suspect.",
+      "latencies_s": [
+        0.248,
+        0.197,
+        0.185
+      ],
+      "mean_latency_s": 0.21,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0009",
+      "reference": "IT IS YOU WHO ARE MISTAKEN RAOUL I HAVE READ HIS DISTRESS IN HIS EYES IN HIS EVERY GESTURE AND ACTION THE WHOLE DAY",
+      "duration_s": 7.28,
+      "excluded": false,
+      "hypothesis": "It is you who are mistaken, Raoul. I have read his distress in his eyes, in his every gesture and action the whole day.",
+      "latencies_s": [
+        0.417,
+        0.293,
+        0.346
+      ],
+      "mean_latency_s": 0.352,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0010",
+      "reference": "I CAN PERCEIVE LOVE CLEARLY ENOUGH",
+      "duration_s": 3.035,
+      "excluded": false,
+      "hypothesis": "I can perceive love clearly enough.",
+      "latencies_s": [
+        0.259,
+        0.157,
+        0.223
+      ],
+      "mean_latency_s": 0.213,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0011",
+      "reference": "I AM CONVINCED OF WHAT I SAY SAID THE COUNT",
+      "duration_s": 3.195,
+      "excluded": false,
+      "hypothesis": "I am convinced of what I say,\" said the count.",
+      "latencies_s": [
+        0.178,
+        0.211,
+        0.261
+      ],
+      "mean_latency_s": 0.217,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0012",
+      "reference": "IT IS ANNOYANCE THEN",
+      "duration_s": 1.94,
+      "excluded": false,
+      "hypothesis": "It is annoyance then.",
+      "latencies_s": [
+        0.156,
+        0.228,
+        0.148
+      ],
+      "mean_latency_s": 0.177,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0013",
+      "reference": "IN THOSE VERY TERMS I EVEN ADDED MORE",
+      "duration_s": 2.94,
+      "excluded": false,
+      "hypothesis": "In those very terms, I even added more.",
+      "latencies_s": [
+        0.182,
+        0.187,
+        0.157
+      ],
+      "mean_latency_s": 0.175,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0014",
+      "reference": "BUT CONTINUED RAOUL NOT INTERRUPTED BY THIS MOVEMENT OF HIS FRIEND HEAVEN BE PRAISED THE FRENCH WHO ARE PRONOUNCED TO BE THOUGHTLESS AND INDISCREET RECKLESS EVEN ARE CAPABLE OF BRINGING A CALM AND SOUND JUDGMENT TO BEAR ON MATTERS OF SUCH HIGH IMPORTANCE",
+      "duration_s": 16.84,
+      "excluded": false,
+      "hypothesis": "But, continued Raoul, not interrupted by this movement of his friend. Heaven be praised! The French, who are pronounced to be thoughtless and indiscreet, reckless even, are capable of bringing a calm and sound judgment to bear on matters of such high importance.",
+      "latencies_s": [
+        0.44,
+        0.442,
+        0.415
+      ],
+      "mean_latency_s": 0.432,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0015",
+      "reference": "THUS IT IS THAT THE HONOR OF THREE IS SAVED OUR COUNTRY'S OUR MASTER'S AND OUR OWN",
+      "duration_s": 6.38,
+      "excluded": false,
+      "hypothesis": "Thus it is that the honor of three is saved: our country, our masters, and our own.",
+      "latencies_s": [
+        0.296,
+        0.217,
+        0.313
+      ],
+      "mean_latency_s": 0.275,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0016",
+      "reference": "YES I NEED REPOSE MANY THINGS HAVE AGITATED ME TO DAY BOTH IN MIND AND BODY WHEN YOU RETURN TO MORROW I SHALL NO LONGER BE THE SAME MAN",
+      "duration_s": 10.015,
+      "excluded": false,
+      "hypothesis": "Yes, I need repose. Many things have agitated me to day both in mind and body. When you return to morrow I shall no longer be the same man.",
+      "latencies_s": [
+        0.374,
+        0.356,
+        0.456
+      ],
+      "mean_latency_s": 0.395,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0017",
+      "reference": "BUT IN THIS FRIENDLY PRESSURE RAOUL COULD DETECT THE NERVOUS AGITATION OF A GREAT INTERNAL CONFLICT",
+      "duration_s": 6.16,
+      "excluded": false,
+      "hypothesis": "But in this friendly pressure, raoul could detect the nervous agitation of a great internal conflict.",
+      "latencies_s": [
+        0.706,
+        0.609,
+        0.66
+      ],
+      "mean_latency_s": 0.658,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0018",
+      "reference": "THE NIGHT WAS CLEAR STARLIT AND SPLENDID THE TEMPEST HAD PASSED AWAY AND THE SWEET INFLUENCES OF THE EVENING HAD RESTORED LIFE PEACE AND SECURITY EVERYWHERE",
+      "duration_s": 10.81,
+      "excluded": false,
+      "hypothesis": "The night was clear, starlit and splendid. The tempest had passed away, and the sweet influences of the evening had restored life, peace and security everywhere.",
+      "latencies_s": [
+        0.286,
+        0.24,
+        0.274
+      ],
+      "mean_latency_s": 0.267,
+      "empty": false
+    },
+    {
+      "id": "6930-75918-0019",
+      "reference": "UPON THE LARGE SQUARE IN FRONT OF THE HOTEL THE SHADOWS OF THE TENTS INTERSECTED BY THE GOLDEN MOONBEAMS FORMED AS IT WERE A HUGE MOSAIC OF JET AND YELLOW FLAGSTONES",
+      "duration_s": 11.645,
+      "excluded": false,
+      "hypothesis": "Upon the large square in front of the hotel, the shadows of the tents, intersected by the golden moonbeams, formed, as it were, a huge mosaic of jet and yellow flagstones.",
+      "latencies_s": [
+        0.38,
+        0.458,
+        0.36
+      ],
+      "mean_latency_s": 0.399,
+      "empty": false
+    }
+  ]
+}
