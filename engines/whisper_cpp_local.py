@@ -26,7 +26,7 @@ from pathlib import Path
 import requests
 
 from .audio_utils import to_wav16k
-from .base import Engine, Transcription
+from .base import Engine, EngineNotConfigured, Transcription
 
 
 def _free_port() -> int:
@@ -43,12 +43,12 @@ class WhisperCppLocal(Engine):
     def __init__(self, model: str = None, timeout: float = 120):
         root = os.environ.get("WHISPER_CPP_DIR")
         if not root:
-            raise RuntimeError("WHISPER_CPP_DIR is not set (path to a built whisper.cpp checkout)")
+            raise EngineNotConfigured("WHISPER_CPP_DIR is not set (path to a built whisper.cpp checkout)")
         binary = Path(root) / "build" / "bin" / "whisper-server"
         model_path = Path(model) if model else Path(root) / "models" / self.model_file
         for p in (binary, model_path):
             if not p.exists():
-                raise RuntimeError(f"{p} not found; build whisper.cpp and download the model first")
+                raise EngineNotConfigured(f"{p} not found; build whisper.cpp and download the model first")
         self.model = f"{model_path.name} (whisper.cpp)"
         self.timeout = timeout
         self._port = _free_port()

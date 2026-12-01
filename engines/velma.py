@@ -12,7 +12,7 @@ import time
 
 import requests
 
-from .base import Engine, Transcription
+from .base import Engine, EngineNotConfigured, Transcription
 
 BASE_URL = "https://platform.modulate.ai/api"
 MODELS = {
@@ -31,7 +31,7 @@ class Velma(Engine):
             raise ValueError(f"unknown Velma model {model!r}, choose from {sorted(MODELS)}")
         key = os.environ.get("VELMA_API_KEY")
         if not key:
-            raise RuntimeError("VELMA_API_KEY is not set (put it in .env)")
+            raise EngineNotConfigured("VELMA_API_KEY is not set (put it in .env)")
         self._key = key
         self.model = model
         self.endpoint = f"{BASE_URL}/{MODELS[model][0]}"
