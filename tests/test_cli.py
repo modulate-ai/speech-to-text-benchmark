@@ -22,6 +22,7 @@ EXPECTED_ENGINES = [
     "whisper_cpp_base (local): USD 0 per audio hour",
     "oruk_fourier_2b: USD 0.48 per audio hour",
     "oruk_fourier_2b_local (local): USD 0 per audio hour",
+    "yoob: USD 0.3 per audio hour",
 ]
 
 

@@ -39,6 +39,10 @@
     "mai_transcribe_2": {
       "model": "microsoft/mai-transcribe-2",
       "price_per_hour_usd": 0.1
+    },
+    "yoob": {
+      "model": "yoob-asr-pro-v1",
+      "price_per_hour_usd": 0.3
     }
   },
   "excluded": {
@@ -515,6 +519,58 @@
       "median_latency_s": 1.13,
       "price_per_hour_usd": 0.1,
       "tested_on": "2026-10-06"
+    },
+    {
+      "engine": "yoob",
+      "model": "yoob-asr-pro-v1",
+      "dataset": "librispeech",
+      "files": 20,
+      "files_excluded": 0,
+      "audio_hours": 0.0457,
+      "wer_percent": 0.68,
+      "mean_latency_s": 0.3,
+      "median_latency_s": 0.27,
+      "price_per_hour_usd": 0.3,
+      "tested_on": "2026-12-01"
+    },
+    {
+      "engine": "yoob",
+      "model": "yoob-asr-pro-v1",
+      "dataset": "voxpopuli",
+      "files": 20,
+      "files_excluded": 0,
+      "audio_hours": 0.051,
+      "wer_percent": 6.85,
+      "mean_latency_s": 0.46,
+      "median_latency_s": 0.45,
+      "price_per_hour_usd": 0.3,
+      "tested_on": "2026-12-01"
+    },
+    {
+      "engine": "yoob",
+      "model": "yoob-asr-pro-v1",
+      "dataset": "commonvoice",
+      "files": 20,
+      "files_excluded": 0,
+      "audio_hours": 0.03,
+      "wer_percent": 7.36,
+      "mean_latency_s": 0.36,
+      "median_latency_s": 0.33,
+      "price_per_hour_usd": 0.3,
+      "tested_on": "2026-12-01"
+    },
+    {
+      "engine": "yoob",
+      "model": "yoob-asr-pro-v1",
+      "dataset": "overall",
+      "files": 60,
+      "files_excluded": 0,
+      "audio_hours": 0.1267,
+      "wer_percent": 4.42,
+      "mean_latency_s": 0.37,
+      "median_latency_s": 0.33,
+      "price_per_hour_usd": 0.3,
+      "tested_on": "2026-12-01"
     }
   ],
   "additional_runs": [
@@ -562,6 +618,22 @@
       "machine": "macOS-26.3-arm64-arm-64bit",
       "python": "3.11.15",
       "repeats": 2,
+      "excluded": {
+        "librispeech": [],
+        "voxpopuli": [],
+        "commonvoice": []
+      },
+      "warmup_file": "6930-75918-0013"
+    },
+    {
+      "engines": [
+        "yoob"
+      ],
+      "started": "2026-12-01T01:44:39",
+      "finished": "2026-12-01T01:45:47",
+      "machine": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.3",
+      "repeats": 3,
       "excluded": {
         "librispeech": [],
         "voxpopuli": [],

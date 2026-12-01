@@ -1,0 +1,297 @@
+{
+  "summary": {
+    "engine": "yoob",
+    "model": "yoob-asr-pro-v1",
+    "dataset": "commonvoice",
+    "files": 20,
+    "files_excluded": 0,
+    "audio_hours": 0.03,
+    "wer_percent": 7.36,
+    "mean_latency_s": 0.36,
+    "median_latency_s": 0.33,
+    "price_per_hour_usd": 0.3,
+    "tested_on": "2026-12-01"
+  },
+  "files": [
+    {
+      "id": "commonvoice_000",
+      "reference": "Joe Keaton disapproved of films, and Buster also had reservations about the medium.",
+      "duration_s": 6.3,
+      "excluded": false,
+      "hypothesis": "Joe Keaton disapproved of films, and Buster also had reservations about the medium.",
+      "latencies_s": [
+        0.419,
+        0.619,
+        0.551
+      ],
+      "mean_latency_s": 0.53,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_001",
+      "reference": "She'll be all right.",
+      "duration_s": 2.184,
+      "excluded": false,
+      "hypothesis": "She'll be all right.",
+      "latencies_s": [
+        0.206,
+        0.292,
+        0.258
+      ],
+      "mean_latency_s": 0.252,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_002",
+      "reference": "Six",
+      "duration_s": 6.576,
+      "excluded": false,
+      "hypothesis": "Six.",
+      "latencies_s": [
+        0.343,
+        0.427,
+        0.341
+      ],
+      "mean_latency_s": 0.37,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_003",
+      "reference": "All's well that ends well.",
+      "duration_s": 4.176,
+      "excluded": false,
+      "hypothesis": "All is well that ends well.",
+      "latencies_s": [
+        0.332,
+        0.234,
+        0.342
+      ],
+      "mean_latency_s": 0.303,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_004",
+      "reference": "It is a busy market town that serves a large surrounding area.",
+      "duration_s": 6.66,
+      "excluded": false,
+      "hypothesis": "It is a busy market town that serves a large surrounding area.",
+      "latencies_s": [
+        0.451,
+        0.384,
+        0.373
+      ],
+      "mean_latency_s": 0.403,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_005",
+      "reference": "We are going to the football game tonight.",
+      "duration_s": 3.744,
+      "excluded": false,
+      "hypothesis": "We are going to the football game tonight.",
+      "latencies_s": [
+        0.376,
+        0.399,
+        0.225
+      ],
+      "mean_latency_s": 0.333,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_006",
+      "reference": "Elizabeth was about the same age as Maria.",
+      "duration_s": 6.84,
+      "excluded": false,
+      "hypothesis": "Elizabeth was about the same age as Maria.",
+      "latencies_s": [
+        0.475,
+        0.377,
+        0.373
+      ],
+      "mean_latency_s": 0.408,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_007",
+      "reference": "Do you mean it?",
+      "duration_s": 5.976,
+      "excluded": false,
+      "hypothesis": "Do you mean it?",
+      "latencies_s": [
+        0.253,
+        0.265,
+        0.308
+      ],
+      "mean_latency_s": 0.275,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_008",
+      "reference": "How is Mozilla going to handle ambiguities like Queue and Cue?",
+      "duration_s": 7.056,
+      "excluded": false,
+      "hypothesis": "How is Mozilla going to handle ambiguities like Q and Q?",
+      "latencies_s": [
+        0.501,
+        0.433,
+        0.438
+      ],
+      "mean_latency_s": 0.457,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_009",
+      "reference": "You are so rude!",
+      "duration_s": 3.096,
+      "excluded": false,
+      "hypothesis": "You are so rude.",
+      "latencies_s": [
+        0.214,
+        0.259,
+        0.205
+      ],
+      "mean_latency_s": 0.226,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_010",
+      "reference": "I guess you must think I'm kinda Batty.",
+      "duration_s": 3.6,
+      "excluded": false,
+      "hypothesis": "W wish you the party.",
+      "latencies_s": [
+        0.497,
+        0.546,
+        0.509
+      ],
+      "mean_latency_s": 0.517,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_011",
+      "reference": "No one near the remote machine you could ring?",
+      "duration_s": 4.176,
+      "excluded": false,
+      "hypothesis": "No one near the remote machine, you could ring.",
+      "latencies_s": [
+        0.317,
+        0.218,
+        0.243
+      ],
+      "mean_latency_s": 0.259,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_012",
+      "reference": "Groves started writing songs when she was four years old.",
+      "duration_s": 7.032,
+      "excluded": false,
+      "hypothesis": "Grafs started writing songs when she was four years old.",
+      "latencies_s": [
+        0.509,
+        0.521,
+        0.413
+      ],
+      "mean_latency_s": 0.481,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_013",
+      "reference": "This led to both the Red terror and the White terror.",
+      "duration_s": 4.896,
+      "excluded": false,
+      "hypothesis": "This led to both the Red Terror and the White Terror.",
+      "latencies_s": [
+        0.323,
+        0.309,
+        0.326
+      ],
+      "mean_latency_s": 0.319,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_014",
+      "reference": "The Sacramento valley rail station is just a short walk away.",
+      "duration_s": 7.38,
+      "excluded": false,
+      "hypothesis": "The Sacramento Valley Rail Station is just a short walk away.",
+      "latencies_s": [
+        0.255,
+        0.26,
+        0.352
+      ],
+      "mean_latency_s": 0.289,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_015",
+      "reference": "The most recent Presidents of the United States are Donald Trump, Barack Obama, and George W. Bush.",
+      "duration_s": 8.664,
+      "excluded": false,
+      "hypothesis": "The most recent presidents of the United States are Donald Trump, Barack Obama, and George W. Bush.",
+      "latencies_s": [
+        0.363,
+        0.304,
+        0.315
+      ],
+      "mean_latency_s": 0.327,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_016",
+      "reference": "There was nothing to hold him back except himself.",
+      "duration_s": 4.944,
+      "excluded": false,
+      "hypothesis": "There was nothing to hold him back except himself.",
+      "latencies_s": [
+        0.422,
+        0.386,
+        0.493
+      ],
+      "mean_latency_s": 0.434,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_017",
+      "reference": "These locomotives are serviced at Washwood Heath.",
+      "duration_s": 5.976,
+      "excluded": false,
+      "hypothesis": "These locomotives are serviced at Washwood Heath.",
+      "latencies_s": [
+        0.368,
+        0.313,
+        0.319
+      ],
+      "mean_latency_s": 0.333,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_018",
+      "reference": "It might be in this writer's top ten!",
+      "duration_s": 5.328,
+      "excluded": false,
+      "hypothesis": "It might be in this writer's top ten.",
+      "latencies_s": [
+        0.252,
+        0.245,
+        0.237
+      ],
+      "mean_latency_s": 0.245,
+      "empty": false
+    },
+    {
+      "id": "commonvoice_019",
+      "reference": "We spoke often.",
+      "duration_s": 3.552,
+      "excluded": false,
+      "hypothesis": "We spoke often.",
+      "latencies_s": [
+        0.502,
+        0.52,
+        0.523
+      ],
+      "mean_latency_s": 0.515,
+      "empty": false
+    }
+  ]
+}
