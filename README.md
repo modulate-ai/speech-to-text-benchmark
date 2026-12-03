@@ -49,6 +49,7 @@ Velma, Deepgram and AssemblyAI are called 3 times per file and the latencies ave
 | AssemblyAI | `engines/assemblyai.py` | `universal-3-5-pro` | `language_code=en` | 0.21 ([pricing](https://www.assemblyai.com/pricing)) |
 | Google Chirp 3 | `engines/openrouter_stt.py` | `google/chirp-3` via OpenRouter | `language=en` | 0.961 ([pricing](https://openrouter.ai/google/chirp-3)) |
 | MAI-Transcribe 2 | `engines/openrouter_stt.py` | `microsoft/mai-transcribe-2` via OpenRouter | `language=en` | 0.10 ([pricing](https://openrouter.ai/microsoft/mai-transcribe-2)) |
+| Whisper large-v3 (HF) | `engines/whisper_hf.py` | `openai/whisper-large-v3` via Hugging Face (DeepInfra) | none | 0.027 ([pricing](https://deepinfra.com/openai/whisper-large-v3)) |
 | Moonshine Tiny | `engines/moonshine_local.py` | `moonshine-ai/moonshine-tiny`, local | Transformers, CPU | 0 |
 | Moonshine Base | `engines/moonshine_local.py` | `moonshine-ai/moonshine-base`, local | Transformers, CPU | 0 |
 | whisper.cpp tiny.en | `engines/whisper_cpp_local.py` | `ggml-tiny.en.bin`, local | `whisper-server`, Metal | 0 |
@@ -58,7 +59,7 @@ Velma, Deepgram and AssemblyAI are called 3 times per file and the latencies ave
 
 Hosted prices are pay-as-you-go batch rates from the vendors' pricing pages (October 2026). Local engines have no API charge; local compute is not counted.
 
-API references: [Velma](https://docs.modulate.ai/api-reference/stt/batch-english-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m1_repo1), [Deepgram](https://developers.deepgram.com/docs/pre-recorded-audio), [AssemblyAI](https://www.assemblyai.com/docs/getting-started/transcribe-an-audio-file), [OpenRouter](https://openrouter.ai/docs/guides/overview/multimodal/stt).
+API references: [Velma](https://docs.modulate.ai/api-reference/stt/batch-english-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m1_repo1), [Deepgram](https://developers.deepgram.com/docs/pre-recorded-audio), [AssemblyAI](https://www.assemblyai.com/docs/getting-started/transcribe-an-audio-file), [OpenRouter](https://openrouter.ai/docs/guides/overview/multimodal/stt), [Hugging Face](https://huggingface.co/docs/inference-providers/tasks/automatic-speech-recognition).
 
 ## Usage
 
@@ -66,7 +67,7 @@ API references: [Velma](https://docs.modulate.ai/api-reference/stt/batch-english
 git clone https://github.com/modulate-ai/speech-to-text-benchmark && cd speech-to-text-benchmark
 python3.11 -m venv .venv && source .venv/bin/activate   # Python 3.10 or newer
 pip install -r requirements.txt
-cp .env.example .env     # set VELMA_API_KEY, DEEPGRAM_API_KEY, ASSEMBLYAI_API_KEY, OPENROUTER_API_KEY
+cp .env.example .env     # set VELMA_API_KEY, DEEPGRAM_API_KEY, ASSEMBLYAI_API_KEY, OPENROUTER_API_KEY, HF_TOKEN
 ```
 
 Keys are read from the environment only. `.env` is git-ignored. To get a Velma key and make a first call, see the [Velma quickstart](https://platform.modulate.ai/api?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m1_repo1).
