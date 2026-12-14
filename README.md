@@ -33,6 +33,7 @@ Overall results on all 60 files, October 2026 (full tables in [Results](#results
 - [Repository layout](#repository-layout)
 - [Changelog](CHANGELOG.md)
 - [Limitations](#limitations)
+- [Contributing](#contributing)
 
 ## Data
 
@@ -246,6 +247,8 @@ Pairs with an empty reference are dropped, and an empty output counts as all del
 ├── benchmark.py               CLI: run engines, rebuild reports
 ├── download_datasets.py       Download slices, write manifests
 ├── plots.py                   Charts and banner used by --report
+├── .github/workflows/ci.yml   Runs the tests on every push and pull request
+├── CONTRIBUTING.md
 ├── requirements.txt
 ├── LICENSE
 └── .env.example               API key names (copy to .env)
@@ -265,6 +268,10 @@ Pairs with an empty reference are dropped, and an empty output counts as all del
 - [Velma Transcribe](https://www.modulate.ai/api/speech-to-text?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m1_repo1) and its [docs](https://docs.modulate.ai/get-started/stt?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m1_repo1)
 - [VoicePII-Bench-EN](https://github.com/modulate-ai/VoicePII-Bench-EN): how transcription errors affect PII/PHI detection
 - [velma-browser-streaming-example](https://github.com/modulate-ai/velma-browser-streaming-example): live speech-to-text in the browser
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
