@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/ci.yml
+      # The tests use fake text and need no API key. They do not import torch, transformers,
+      # matplotlib or datasets, so those (several GB with torch) are left out of CI.
+      - name: Install the packages the tests import
+        run: pip install pytest jiwer python-dotenv requests num2words whisper-normalizer numpy scipy soundfile
+      - name: Tests
+        run: python -m pytest -q
