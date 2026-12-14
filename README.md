@@ -19,6 +19,7 @@ A reproducible comparison of nine speech-to-text engines on the same audio with 
 - [Repository layout](#repository-layout)
 - [Changelog](CHANGELOG.md)
 - [Limitations](#limitations)
+- [Contributing](#contributing)
 
 ## Data
 
@@ -228,6 +229,8 @@ Pairs with an empty reference are dropped, and an empty output counts as all del
 ├── benchmark.py               CLI: run engines, rebuild reports
 ├── download_datasets.py       Download slices, write manifests
 ├── plots.py                   Charts and banner used by --report
+├── .github/workflows/ci.yml   Runs the tests on every push and pull request
+├── CONTRIBUTING.md
 ├── requirements.txt
 ├── LICENSE
 └── .env.example               API key names (copy to .env)
@@ -241,6 +244,10 @@ Pairs with an empty reference are dropped, and an empty output counts as all del
 - English only, and the first 20 files of each split rather than a random sample.
 - Each engine is run with one model and one setting.
 - The normaliser does not expand contractions or join split words such as "to day".
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

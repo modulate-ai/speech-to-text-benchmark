@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- GitHub Actions workflow that runs the tests on pushes to `main` and on pull requests. It installs only the packages the tests import, so no torch download.
+- `CONTRIBUTING.md`.
+
 ## [0.1.0] - 2026-10-28
 
 ### Added
