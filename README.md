@@ -4,9 +4,23 @@
 
 # Speech-to-Text Benchmark
 
-A reproducible comparison of nine speech-to-text engines on the same audio with the same scoring: [Velma Transcribe](https://www.modulate.ai/api/speech-to-text), Deepgram, AssemblyAI, Google Chirp 3 and Microsoft MAI-Transcribe 2 (hosted), and Moonshine and whisper.cpp (local). The layout follows [Picovoice's speech-to-text-benchmark](https://github.com/Picovoice/speech-to-text-benchmark): one CLI, one file per engine, shared scoring, and results and plots checked into the repo.
+A reproducible comparison of nine speech-to-text models from seven engines on the same audio with the same scoring: [Velma Transcribe](https://www.modulate.ai/api/speech-to-text), Deepgram, AssemblyAI, Google Chirp 3 and Microsoft MAI-Transcribe 2 (hosted), and Moonshine and whisper.cpp (local). The layout follows [Picovoice's speech-to-text-benchmark](https://github.com/Picovoice/speech-to-text-benchmark): one CLI, one file per engine, shared scoring, and results and plots checked into the repo.
 
 > The samples are small (20 files and 163 to 482 reference words per dataset), so a difference of one or two words moves WER by about 0.2 to 0.6 points. Read the numbers as indicative, not as a ranking.
+
+Overall results on all 60 files, October 2026 (full tables in [Results](#results)):
+
+| Engine | Model | WER % | Median latency (s) | USD per audio hour |
+|---|---|---|---|---|
+| Velma Transcribe | english-fast | 3.87 | 4.0 | 0.025 |
+| MAI-Transcribe 2 | microsoft/mai-transcribe-2 | 5.16 | 1.13 | 0.10 |
+| AssemblyAI | universal-3-5-pro | 5.71 | 7.04 | 0.21 |
+| Google Chirp 3 | google/chirp-3 | 6.54 | 4.48 | 0.961 |
+| Deepgram | nova-3 | 6.63 | 3.72 | 0.258 |
+| Moonshine Base (local) | moonshine-ai/moonshine-base | 8.47 | 0.19 | 0 |
+| whisper.cpp base.en (local) | ggml-base.en.bin | 9.21 | 0.1 | 0 |
+| whisper.cpp tiny.en (local) | ggml-tiny.en.bin | 10.22 | 0.06 | 0 |
+| Moonshine Tiny (local) | moonshine-ai/moonshine-tiny | 11.6 | 0.11 | 0 |
 
 ## Table of contents
 
@@ -57,6 +71,10 @@ Velma, Deepgram and AssemblyAI are called 3 times per file and the latencies ave
 | Oruk Fourier 2B (local) | `engines/oruk_fourier_2b.py` | `oruk/oruk-fourier-2b`, local ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)) | Transformers >= 5.21, `language=en` | 0 |
 
 Hosted prices are pay-as-you-go batch rates from the vendors' pricing pages (October 2026). Local engines have no API charge; local compute is not counted.
+
+Oruk Fourier 2B has an engine file, but it was not part of the October 2026 run, so it has no results yet.
+
+Velma's English Fast batch endpoint (`velma-2-stt-batch-english-vfast`) used here is deprecated and returns `410 Gone` after May 24, 2027. Modulate's [migration guide](https://docs.modulate.ai/guides/migrate-from-fast-stt?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m1_repo1) moves batch traffic to STT Batch (`velma-2-stt-batch`). The Velma results here are for the English Fast model.
 
 API references: [Velma](https://docs.modulate.ai/api-reference/stt/batch-english-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m1_repo1), [Deepgram](https://developers.deepgram.com/docs/pre-recorded-audio), [AssemblyAI](https://www.assemblyai.com/docs/getting-started/transcribe-an-audio-file), [OpenRouter](https://openrouter.ai/docs/guides/overview/multimodal/stt).
 
@@ -241,6 +259,12 @@ Pairs with an empty reference are dropped, and an empty output counts as all del
 - English only, and the first 20 files of each split rather than a random sample.
 - Each engine is run with one model and one setting.
 - The normaliser does not expand contractions or join split words such as "to day".
+
+## Related
+
+- [Velma Transcribe](https://www.modulate.ai/api/speech-to-text?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m1_repo1) and its [docs](https://docs.modulate.ai/get-started/stt?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m1_repo1)
+- [VoicePII-Bench-EN](https://github.com/modulate-ai/VoicePII-Bench-EN): how transcription errors affect PII/PHI detection
+- [velma-browser-streaming-example](https://github.com/modulate-ai/velma-browser-streaming-example): live speech-to-text in the browser
 
 ## License
 
