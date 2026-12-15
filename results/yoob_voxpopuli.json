@@ -1,0 +1,297 @@
+{
+  "summary": {
+    "engine": "yoob",
+    "model": "yoob-asr-pro-v1",
+    "dataset": "voxpopuli",
+    "files": 20,
+    "files_excluded": 0,
+    "audio_hours": 0.051,
+    "wer_percent": 6.85,
+    "mean_latency_s": 0.46,
+    "median_latency_s": 0.45,
+    "price_per_hour_usd": 0.3,
+    "tested_on": "2026-12-01"
+  },
+  "files": [
+    {
+      "id": "voxpopuli_000",
+      "reference": "imposition of switching off the life supporting treatment is nothing else than euthanasia.",
+      "duration_s": 6.12,
+      "excluded": false,
+      "hypothesis": "Imposition of switching off the life-supporting treatment is nothing else than euthanasia.",
+      "latencies_s": [
+        0.364,
+        0.316,
+        0.328
+      ],
+      "mean_latency_s": 0.336,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_001",
+      "reference": "for beijing china's best known political prisoner and civil rights campaigner is simply a criminal but for chinese civil society and human rights defenders he has been the greatest source of inspiration in their peaceful struggle for democratic reform in communist china.",
+      "duration_s": 19.38,
+      "excluded": false,
+      "hypothesis": "For Beijing, China's best-known political prisoner and civil rights campaigner is simply a criminal. But for Chinese civil society and human rights defenders, he has been the greatest source of inspiration in their peaceful struggle for democratic reform in communist China.",
+      "latencies_s": [
+        0.618,
+        0.617,
+        0.727
+      ],
+      "mean_latency_s": 0.654,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_002",
+      "reference": "the common travel area however does not allow for the free movement of eu nationals.",
+      "duration_s": 5.06,
+      "excluded": false,
+      "hypothesis": "The Common Travel Area, however, does not allow for free movement of EU nationals.",
+      "latencies_s": [
+        0.373,
+        0.292,
+        0.219
+      ],
+      "mean_latency_s": 0.295,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_003",
+      "reference": "the commission has to take strong action before july.",
+      "duration_s": 4.56,
+      "excluded": false,
+      "hypothesis": "The Commission has to take strong action before July.",
+      "latencies_s": [
+        0.37,
+        0.212,
+        0.377
+      ],
+      "mean_latency_s": 0.32,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_004",
+      "reference": "there will be clearer rights for travellers when something goes wrong during the trip and improved termination rights. travellers will be entitled to extended accommodation for at least three days if the return journey cannot be carried out on time because for example a natural disaster.",
+      "duration_s": 21.18,
+      "excluded": false,
+      "hypothesis": "There will be clearer rights for travellers when something goes wrong during the trip, and improved termination rights. Travellers will be entitled to extended accommodation for at least three days if the return journey cannot be carried out on time because, for example, of a natural disaster.",
+      "latencies_s": [
+        0.909,
+        0.725,
+        0.701
+      ],
+      "mean_latency_s": 0.778,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_005",
+      "reference": "two thousand and ten finally we would also urge the commission to urge the member states to make greater use of the structural funds within the framework of the european social fund as a way of promoting equality between men and women.",
+      "duration_s": 15.978,
+      "excluded": false,
+      "hypothesis": "2010 . Finally, we would also urge the Commission to urge the Member states to make a greater use of the structural funds within the framework of the European Social Fund as a way of promoting equality between men and women.",
+      "latencies_s": [
+        0.665,
+        0.725,
+        0.514
+      ],
+      "mean_latency_s": 0.635,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_006",
+      "reference": "we can make progress only if the european project is supported by european citizens in all member states.",
+      "duration_s": 5.979,
+      "excluded": false,
+      "hypothesis": "We can do progress only if the European project is supported by European citizens in all member states.",
+      "latencies_s": [
+        0.336,
+        0.408,
+        0.512
+      ],
+      "mean_latency_s": 0.419,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_007",
+      "reference": "it is outrageous to see a government in romania using the police and the secret service to intimidate political opponents restrict civil liberties and falsify elections.",
+      "duration_s": 11.18,
+      "excluded": false,
+      "hypothesis": "It is outrageous to see a government in Romania using the police and the secret service to intimidate political opponents, restrict civil liberties, and falsify elections.",
+      "latencies_s": [
+        0.319,
+        0.306,
+        0.295
+      ],
+      "mean_latency_s": 0.307,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_008",
+      "reference": "so how can we act?",
+      "duration_s": 1.06,
+      "excluded": false,
+      "hypothesis": "So, how can we act?",
+      "latencies_s": [
+        0.42,
+        0.295,
+        0.289
+      ],
+      "mean_latency_s": 0.335,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_009",
+      "reference": "i watched in close up a legislative system that permits anonymous bureaucrats to generate so called law without any regard for the damage they do to the british economy and its businesses.",
+      "duration_s": 13.52,
+      "excluded": false,
+      "hypothesis": "I watched in close-up a legislative system that permits anonymous bureaucrats to generate so-called law without any regard for the damage they do to the British economy and its businesses.",
+      "latencies_s": [
+        0.851,
+        0.532,
+        0.442
+      ],
+      "mean_latency_s": 0.608,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_010",
+      "reference": "we will lose primary forests all around the world in a vain attempt to manage them sustainably.",
+      "duration_s": 5.699,
+      "excluded": false,
+      "hypothesis": "We will lose primary forests all around the world in a vain attempt to manage them sustainably.",
+      "latencies_s": [
+        0.266,
+        0.444,
+        0.278
+      ],
+      "mean_latency_s": 0.329,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_011",
+      "reference": "we found that millions of legitimate jobs for our citizens have been lost that billions in taxes are not being paid and are lost how much our governments would appreciate those!",
+      "duration_s": 12.519,
+      "excluded": false,
+      "hypothesis": "We have found that millions of legitimate jobs for our citizens have been lost; that billions of taxes are not being paid and are lost. How much our governments could appreciate those!",
+      "latencies_s": [
+        0.507,
+        0.485,
+        0.419
+      ],
+      "mean_latency_s": 0.47,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_012",
+      "reference": "if not there will be a big crisis between you and the european parliament.",
+      "duration_s": 5.44,
+      "excluded": false,
+      "hypothesis": "If not, there will be a big crisis between you and the European Parliament.",
+      "latencies_s": [
+        0.347,
+        0.278,
+        0.292
+      ],
+      "mean_latency_s": 0.306,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_013",
+      "reference": "we must also strongly condemn the launch of ballistic missiles by the houthi rebels against the kingdom of saudi arabia and the use of sea mines.",
+      "duration_s": 8.28,
+      "excluded": false,
+      "hypothesis": "We must also strongly condemn the launch of ballistic missiles by the Houthi rebels against the Kingdom of Saudi Arabia and the use of sea mines.",
+      "latencies_s": [
+        0.434,
+        0.402,
+        0.484
+      ],
+      "mean_latency_s": 0.44,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_014",
+      "reference": "but to be honest we have to do more.",
+      "duration_s": 2.4,
+      "excluded": false,
+      "hypothesis": "But to be honest, we have to do more.",
+      "latencies_s": [
+        0.243,
+        0.248,
+        0.227
+      ],
+      "mean_latency_s": 0.239,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_015",
+      "reference": "mr president the march european council confirmed the eu's role as a promoter of the highest nuclear safety standards worldwide and in the eu neighbourhood.",
+      "duration_s": 9.94,
+      "excluded": false,
+      "hypothesis": "Thank you, Mr. President. March European Council confirmed the EU role as a promoter of the highest nuclear safety standards worldwide.",
+      "latencies_s": [
+        0.556,
+        0.483,
+        0.494
+      ],
+      "mean_latency_s": 0.511,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_016",
+      "reference": "it was difficult and it was not clear at the very beginning that we would make it and that we would have greater europeanisation in this area.",
+      "duration_s": 7.8,
+      "excluded": false,
+      "hypothesis": "It is a difficult one. It was not clear in the very beginning that we could make it, and that we would have an a greater europeanization in this area.",
+      "latencies_s": [
+        0.548,
+        0.419,
+        0.554
+      ],
+      "mean_latency_s": 0.507,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_017",
+      "reference": "we know that they renege on their commitments.",
+      "duration_s": 2.58,
+      "excluded": false,
+      "hypothesis": "We know that they renege on their commitments",
+      "latencies_s": [
+        0.585,
+        0.705,
+        0.724
+      ],
+      "mean_latency_s": 0.671,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_018",
+      "reference": "we have to go and ask for solidarity for the sector within the sector because we have seen that none of the sector's players could solve the problem and we have to seek solidarity within europe because bp is a european company;",
+      "duration_s": 13.119,
+      "excluded": false,
+      "hypothesis": "We have to go and ask for the solidarity for the sector within the sector, because we have seen that no sector player could solve the problem, and we have to seek for solidarity within Europe, because BP is a European company.",
+      "latencies_s": [
+        0.475,
+        0.505,
+        0.486
+      ],
+      "mean_latency_s": 0.489,
+      "empty": false
+    },
+    {
+      "id": "voxpopuli_019",
+      "reference": "while i respect one country two systems' i find it shocking that a country run by a communist party appears to be advocating a system which gives representation only to those with wealth and privilege.",
+      "duration_s": 11.66,
+      "excluded": false,
+      "hypothesis": "President, while I respect one country, two systems, I find it shocking that a country run by a communist party appears to be advocating a system which brings representation only to those with wealth and privilege.",
+      "latencies_s": [
+        0.612,
+        0.435,
+        0.52
+      ],
+      "mean_latency_s": 0.522,
+      "empty": false
+    }
+  ]
+}

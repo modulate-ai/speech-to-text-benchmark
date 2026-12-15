@@ -6,6 +6,7 @@ from .oruk_fourier_2b import OrukFourier2B, OrukFourier2BLocal
 from .velma import Velma
 from .whisper_cpp_local import WhisperCppBase, WhisperCppTiny
 from .whisper_hf import WhisperHF
+from .yoob import YoobAsrPro
 
 ENGINES = {
     "velma": Velma,
@@ -20,4 +21,5 @@ ENGINES = {
     "whisper_cpp_base": WhisperCppBase,
     "oruk_fourier_2b": OrukFourier2B,
     "oruk_fourier_2b_local": OrukFourier2BLocal,
+    "yoob": YoobAsrPro,
 }
