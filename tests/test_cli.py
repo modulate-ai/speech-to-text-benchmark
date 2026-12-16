@@ -56,3 +56,58 @@ def test_list_engines_command_exits_successfully_without_api_keys():
 
     assert result.returncode == 0, result.stderr
     assert result.stdout.splitlines() == EXPECTED_ENGINES
+
+
+@pytest.mark.parametrize(("args", "expected"), [
+    (["--engine", "velma", "--model", "velma"], ["--model must look like ENGINE=MODEL"]),
+    (["--engine", "velma", "--model", "=multilingual"], ["--model must look like ENGINE=MODEL"]),
+    (["--engine", "velma", "--model", "velma="], ["--model must look like ENGINE=MODEL"]),
+    (["--engine", "deepgram", "--model", "velma=multilingual"], ["velma", "--engine"]),
+    (["--engine", "velma", "--dataset", "libri"], ["libri", "librispeech", "voxpopuli", "commonvoice"]),
+    (["--engine", "velma", "--dataset", "all", "librispeech"], ["--dataset all must be used by itself"]),
+])
+def test_invalid_benchmark_args_exit_before_loading_config(args, expected, monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["benchmark.py", *args])
+
+    def fail(*args, **kwargs):
+        pytest.fail("invalid arguments must not load .env or run a benchmark")
+
+    monkeypatch.setattr(benchmark, "load_dotenv", fail)
+    monkeypatch.setattr(benchmark, "run_session", fail)
+
+    with pytest.raises(SystemExit) as exc:
+        benchmark.main()
+
+    assert exc.value.code == 2
+    error = capsys.readouterr().err.splitlines()[-1]
+    assert all(text in error for text in expected)
+
+
+def test_valid_dataset_without_manifest_suggests_download(tmp_path, monkeypatch):
+    monkeypatch.setattr(benchmark, "DATASETS", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["benchmark.py", "--engine", "velma", "--dataset", "librispeech"])
+
+    with pytest.raises(SystemExit) as exc:
+        benchmark.main()
+
+    assert exc.value.code == "No manifest for librispeech. Run: python download_datasets.py --dataset librispeech"
+
+
+def test_valid_model_override_reaches_benchmark(tmp_path, monkeypatch):
+    manifest = tmp_path / "manifests" / "librispeech.json"
+    manifest.parent.mkdir()
+    manifest.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(benchmark, "DATASETS", tmp_path)
+    monkeypatch.setattr(sys, "argv", [
+        "benchmark.py", "--engine", "velma", "deepgram", "--dataset", "librispeech",
+        "--model", "velma=multilingual", "--model", "deepgram=nova-3",
+    ])
+    sessions = []
+    monkeypatch.setattr(benchmark, "run_session", lambda *args: sessions.append(args))
+    monkeypatch.setattr(benchmark, "load_dotenv", lambda _path: None)
+    monkeypatch.setattr(benchmark, "report", lambda: None)
+
+    benchmark.main()
+
+    assert sessions == [(["velma", "deepgram"], ["librispeech"], 20, 3,
+                         {"velma": "multilingual", "deepgram": "nova-3"})]

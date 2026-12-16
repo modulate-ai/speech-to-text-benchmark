@@ -194,7 +194,8 @@ def main():
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--engine", nargs="+", choices=list(ENGINES), help="one or more engines")
     p.add_argument("--list-engines", action="store_true", help="list available engines and their prices")
-    p.add_argument("--dataset", nargs="+", default=["all"], help="librispeech voxpopuli commonvoice, or all")
+    p.add_argument("--dataset", nargs="+", choices=[*ALL_DATASETS, "all"], default=["all"],
+                   help="one or more datasets, or all")
     p.add_argument("--num-files", type=int, default=20)
     p.add_argument("--repeats", type=int, default=3, help="calls per file, latency is averaged")
     p.add_argument("--model", action="append", default=[], metavar="ENGINE=MODEL",
@@ -208,16 +209,28 @@ def main():
             price = f"USD {price:g} per audio hour" if price is not None else "-"
             print(f"{name}{local}: {price}")
         return
-    load_dotenv(ROOT / ".env")
     if a.report:
+        load_dotenv(ROOT / ".env")
         return report()
     if not a.engine:
         p.error("--engine is required unless --report is used")
+
+    models = {}
+    for override in a.model:
+        engine, _, model = override.partition("=")
+        if not engine.strip() or not model.strip():
+            p.error(f"--model must look like ENGINE=MODEL, got {override!r}")
+        if engine not in a.engine:
+            p.error(f"--model engine {engine!r} must be selected with --engine")
+        models[engine] = model
+
+    if "all" in a.dataset and a.dataset != ["all"]:
+        p.error("--dataset all must be used by itself")
     datasets = ALL_DATASETS if a.dataset == ["all"] else a.dataset
     for d in datasets:
         if not (DATASETS / "manifests" / f"{d}.json").exists():
             sys.exit(f"No manifest for {d}. Run: python download_datasets.py --dataset {d}")
-    models = dict(m.split("=", 1) for m in a.model)
+    load_dotenv(ROOT / ".env")
     try:
         run_session(a.engine, datasets, a.num_files, a.repeats, models)
     except EngineNotConfigured as e:
