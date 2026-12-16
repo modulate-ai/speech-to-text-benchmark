@@ -19,7 +19,7 @@ import os
 import random
 import time
 
-from .base import Engine, FatalEngineError, Transcription
+from .base import Engine, EngineNotConfigured, FatalEngineError, Transcription
 
 MODEL_ID = "openai/whisper-large-v3"
 PROVIDER = "deepinfra"
@@ -36,7 +36,7 @@ class WhisperHF(Engine):
 
         token = os.environ.get("HF_TOKEN")
         if not token:
-            raise RuntimeError("HF_TOKEN is not set (put it in .env)")
+            raise EngineNotConfigured("HF_TOKEN is not set (put it in .env)")
         self.model = f"{model} via Hugging Face ({PROVIDER})"
         self._model_id = model
         self._client = InferenceClient(provider=PROVIDER, api_key=token, timeout=timeout)

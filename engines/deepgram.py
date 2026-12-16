@@ -13,7 +13,7 @@ import time
 
 import requests
 
-from .base import Engine, Transcription
+from .base import Engine, EngineNotConfigured, Transcription
 
 URL = "https://api.deepgram.com/v1/listen"
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
@@ -25,7 +25,7 @@ class Deepgram(Engine):
     def __init__(self, model: str = "nova-3", max_retries: int = 5, timeout: float = 300):
         key = os.environ.get("DEEPGRAM_API_KEY")
         if not key:
-            raise RuntimeError("DEEPGRAM_API_KEY is not set (put it in .env)")
+            raise EngineNotConfigured("DEEPGRAM_API_KEY is not set (put it in .env)")
         self._key = key
         self.model = model
         self.price_per_hour = 0.258 if model == "nova-3" else None
