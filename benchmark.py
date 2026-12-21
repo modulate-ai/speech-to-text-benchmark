@@ -189,14 +189,24 @@ def plot(summaries):
     make_banner(ROOT / "assets" / "banner.png")
 
 
+def positive_int(value):
+    try:
+        count = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("must be a positive integer") from None
+    if count < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return count
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--engine", nargs="+", choices=list(ENGINES), help="one or more engines")
     p.add_argument("--list-engines", action="store_true", help="list available engines and their prices")
     p.add_argument("--dataset", nargs="+", default=["all"], help="librispeech voxpopuli commonvoice, or all")
-    p.add_argument("--num-files", type=int, default=20)
-    p.add_argument("--repeats", type=int, default=3, help="calls per file, latency is averaged")
+    p.add_argument("--num-files", type=positive_int, default=20)
+    p.add_argument("--repeats", type=positive_int, default=3, help="calls per file, latency is averaged")
     p.add_argument("--model", action="append", default=[], metavar="ENGINE=MODEL",
                    help="override an engine's model, e.g. velma=multilingual")
     p.add_argument("--report", action="store_true", help="rebuild CSV, markdown and plots from results/session.json")
