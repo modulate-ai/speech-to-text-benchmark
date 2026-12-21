@@ -56,3 +56,36 @@ def test_list_engines_command_exits_successfully_without_api_keys():
 
     assert result.returncode == 0, result.stderr
     assert result.stdout.splitlines() == EXPECTED_ENGINES
+
+
+@pytest.mark.parametrize("option,value", [
+    ("--repeats", "bad"),
+    ("--repeats", "0"),
+    ("--repeats", "-2"),
+    ("--num-files", "0"),
+    ("--num-files", "-1"),
+])
+def test_reject_invalid_counts(monkeypatch, capsys, option, value):
+    monkeypatch.setattr(benchmark, "load_dotenv", lambda *args: pytest.fail("expected a parse error"))
+    monkeypatch.setattr(sys, "argv", ["benchmark.py", "--engine", "velma", option, value])
+
+    with pytest.raises(SystemExit) as exc:
+        benchmark.main()
+
+    assert exc.value.code == 2
+    assert f"{option}: must be a positive integer" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("args,expected", [
+    ([], (20, 3)),
+    (["--num-files", "1", "--repeats", "2"], (1, 2)),
+])
+def test_valid_counts_reach_session(monkeypatch, args, expected):
+    calls = []
+    monkeypatch.setattr(sys, "argv", ["benchmark.py", "--engine", "velma", *args])
+    monkeypatch.setattr(benchmark, "run_session", lambda *args: calls.append(args))
+    monkeypatch.setattr(benchmark, "report", lambda: None)
+
+    benchmark.main()
+
+    assert calls[0][2:4] == expected
