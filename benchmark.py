@@ -40,15 +40,18 @@ def load_cache():
     if CACHE.exists():
         for line in CACHE.read_text().splitlines():
             r = json.loads(line)
-            cache[(r["engine"], r["dataset"], r["id"], r["repeat"])] = r
+            if "model" not in r:  # written before the model was part of the key: unknown model, never reuse
+                continue
+            cache[(r["engine"], r["model"], r["dataset"], r["id"], r["repeat"])] = r
     return cache
 
 
 def call(engine, name, dataset, entry, repeat, cache):
-    key = (name, dataset, entry["id"], repeat)
-    if key in cache:
+    model = getattr(engine, "model", "")
+    key = (name, model, dataset, entry["id"], repeat)
+    if key in cache and not cache[key]["error"]:  # a cached failure is retried on resume
         return cache[key]
-    rec = {"engine": name, "dataset": dataset, "id": entry["id"], "repeat": repeat}
+    rec = {"engine": name, "model": model, "dataset": dataset, "id": entry["id"], "repeat": repeat}
     try:
         t = engine.transcribe(str(DATASETS / entry["file"]))
         rec.update(text=t.text, latency_s=round(t.latency_s, 3), error=None)

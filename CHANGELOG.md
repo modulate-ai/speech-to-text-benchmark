@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The per-call cache is keyed by engine, model, dataset, file and repeat, so `--model ENGINE=MODEL` no longer returns another model's cached transcripts. Cached failures are retried on resume. Cache lines written before this change carry no model and are not reused.
+
 ## [0.1.0] - 2026-10-28
 
 ### Added
