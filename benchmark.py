@@ -38,8 +38,14 @@ FIELDS = ["deployment", "engine", "model", "dataset", "files", "files_excluded",
 def load_cache():
     cache = {}
     if CACHE.exists():
-        for line in CACHE.read_text().splitlines():
-            r = json.loads(line)
+        for line_number, line in enumerate(CACHE.read_text().splitlines(), start=1):
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                print(f"warning: skipping invalid cache line {line_number} in {CACHE}", file=sys.stderr)
+                continue
             cache[(r["engine"], r["dataset"], r["id"], r["repeat"])] = r
     return cache
 
