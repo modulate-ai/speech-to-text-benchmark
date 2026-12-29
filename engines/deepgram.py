@@ -52,10 +52,16 @@ class Deepgram(Engine):
             else:
                 latency = time.perf_counter() - start
                 if resp.status_code == 200:
-                    data = resp.json()
-                    alt = data["results"]["channels"][0]["alternatives"][0]
-                    dur = (data.get("metadata") or {}).get("duration")
-                    return Transcription(text=alt.get("transcript", ""), latency_s=latency,
+                    try:
+                        data = resp.json()
+                        alt = data["results"]["channels"][0]["alternatives"][0]
+                        text = alt.get("transcript", "")
+                        dur = (data.get("metadata") or {}).get("duration")
+                    except (KeyError, IndexError, TypeError, ValueError, AttributeError) as e:
+                        raise RuntimeError(
+                            f"Deepgram returned an unexpected response for {audio_path}: {type(e).__name__}"
+                        ) from e
+                    return Transcription(text=text, latency_s=latency,
                                          duration_s=dur, raw=data)
                 last = f"HTTP {resp.status_code}: {resp.text[:200]}"
                 if resp.status_code not in RETRY_STATUS:
