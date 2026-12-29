@@ -21,7 +21,7 @@ import time
 
 import requests
 
-from .base import Engine, Transcription
+from .base import Engine, EngineNotConfigured, Transcription
 
 BASE = "https://api.assemblyai.com/v2"
 RETRY_STATUS = {429, 500, 502, 503, 504}
@@ -35,7 +35,7 @@ class AssemblyAI(Engine):
                  timeout: float = 300, poll_interval: float = 0.25, max_wait: float = 900):
         key = os.environ.get("ASSEMBLYAI_API_KEY")
         if not key:
-            raise RuntimeError("ASSEMBLYAI_API_KEY is not set (put it in .env)")
+            raise EngineNotConfigured("ASSEMBLYAI_API_KEY is not set (put it in .env)")
         self._h = {"authorization": key}
         self.model = model
         self.price_per_hour = PRICES.get(model)

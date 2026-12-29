@@ -26,7 +26,7 @@ from pathlib import Path
 import requests
 
 from .audio_utils import to_wav16k
-from .base import Engine, FatalEngineError, Transcription
+from .base import Engine, EngineNotConfigured, FatalEngineError, Transcription
 
 URL = "https://openrouter.ai/api/v1/audio/transcriptions"
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
@@ -41,7 +41,7 @@ class OpenRouterSTT(Engine):
     def __init__(self, model: str = None, max_retries: int = 8, timeout: float = 300):
         key = os.environ.get("OPENROUTER_API_KEY")
         if not key:
-            raise RuntimeError("OPENROUTER_API_KEY is not set (put it in .env)")
+            raise EngineNotConfigured("OPENROUTER_API_KEY is not set (put it in .env)")
         self._key = key
         self.model = model or self.model_id
         self.max_retries = max_retries

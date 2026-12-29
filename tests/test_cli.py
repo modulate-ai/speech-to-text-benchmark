@@ -7,6 +7,7 @@ import pytest
 
 import benchmark
 from engines import ENGINES
+from engines.base import EngineNotConfigured
 
 ROOT = Path(benchmark.__file__).resolve().parent
 EXPECTED_ENGINES = [
@@ -56,3 +57,45 @@ def test_list_engines_command_exits_successfully_without_api_keys():
 
     assert result.returncode == 0, result.stderr
     assert result.stdout.splitlines() == EXPECTED_ENGINES
+
+
+@pytest.mark.parametrize("engine_name, env_var", [
+    ("velma", "VELMA_API_KEY"),
+    ("deepgram", "DEEPGRAM_API_KEY"),
+    ("assemblyai", "ASSEMBLYAI_API_KEY"),
+    ("whisper_hf", "HF_TOKEN"),
+    ("chirp_3", "OPENROUTER_API_KEY"),
+    ("mai_transcribe_2", "OPENROUTER_API_KEY"),
+    ("whisper_cpp_tiny", "WHISPER_CPP_DIR"),
+    ("whisper_cpp_base", "WHISPER_CPP_DIR"),
+])
+def test_missing_env_var_raises_engine_not_configured(monkeypatch, engine_name, env_var):
+    monkeypatch.delenv(env_var, raising=False)
+    with pytest.raises(EngineNotConfigured, match=env_var):
+        ENGINES[engine_name]()
+
+
+def test_whisper_cpp_missing_binary_raises_engine_not_configured(tmp_path, monkeypatch):
+    monkeypatch.setenv("WHISPER_CPP_DIR", str(tmp_path))
+    with pytest.raises(EngineNotConfigured, match="not found"):
+        ENGINES["whisper_cpp_tiny"]()
+
+
+@pytest.mark.parametrize("engine_name, env_var", [
+    ("velma", "VELMA_API_KEY"),
+    ("deepgram", "DEEPGRAM_API_KEY"),
+    ("assemblyai", "ASSEMBLYAI_API_KEY"),
+    ("whisper_hf", "HF_TOKEN"),
+    ("chirp_3", "OPENROUTER_API_KEY"),
+    ("mai_transcribe_2", "OPENROUTER_API_KEY"),
+    ("whisper_cpp_tiny", "WHISPER_CPP_DIR"),
+])
+def test_cli_exits_cleanly_without_traceback_when_env_missing(monkeypatch, engine_name, env_var):
+    monkeypatch.delenv(env_var, raising=False)
+    monkeypatch.setattr(benchmark, "load_dotenv", lambda *a, **k: False)
+    monkeypatch.setattr(sys, "argv", ["benchmark.py", "--engine", engine_name, "--dataset", "librispeech"])
+    with pytest.raises(SystemExit) as exc:
+        benchmark.main()
+    msg = str(exc.value)
+    assert env_var in msg
+    assert "\n" not in msg
