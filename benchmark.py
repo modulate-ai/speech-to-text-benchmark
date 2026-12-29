@@ -100,6 +100,8 @@ def run_session(engine_names, datasets, num_files, repeats, models):
                 f"{n}={statistics.mean([r['latency_s'] for r in recs[n][e['id']] if r['latency_s']] or [0]):.1f}s"
                 for n in engines), flush=True)
         session["excluded"][ds] = excluded
+        if len(excluded) == len(files):
+            sys.exit(f"Every file in {ds} failed for at least one engine. See the FAILED lines above.")
         for n in engines:
             rows = []
             for e in files:
