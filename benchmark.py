@@ -62,8 +62,13 @@ def call(engine, name, dataset, entry, repeat, cache):
             rec["cost_usd"] = t.cost_usd
     except RuntimeError as err:
         rec.update(text=None, latency_s=None, error=str(err)[:300])
-    with open(CACHE, "a") as f:
-        f.write(json.dumps(rec) + "\n")
+    with open(CACHE, "ab+") as f:
+     f.seek(0, 2)
+     if f.tell() > 0:
+         f.seek(-1, 2)
+         if f.read(1) != b"\n":
+             f.write(b"\n")
+     f.write((json.dumps(rec) + "\n").encode())
     cache[key] = rec
     return rec
 
