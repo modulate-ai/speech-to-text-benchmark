@@ -76,7 +76,7 @@ def main():
         print(f"Skipped: {failed}", file=sys.stderr)
     # HF streaming leaves background threads that can block interpreter exit
     sys.stdout.flush(); sys.stderr.flush()
-    os._exit(0)
+    os._exit(1 if failed else 0)
 
 
 if __name__ == "__main__":
